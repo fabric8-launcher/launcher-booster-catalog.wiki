@@ -16,13 +16,10 @@ Currently all Boosters must be registered in a "Booster Catalog", which is a fol
 
 The first folder level are the "Missions", while the second folder level is the “Runtimes” and in those second level folders are the .yaml files that define where the actual Boosters can be found. An example .yaml file might look like this:
 
-<table>
-  <tr>
-    <td>githubRepo: snowdrop/spring-boot-circuit-breaker-booster
-gitRef: master</td>
-  </tr>
-</table>
-
+```
+githubRepo: snowdrop/spring-boot-circuit-breaker-booster
+gitRef: master
+```
 
 Where "githubRepo" is the name of the repository in Github where the Booster lives and “gitRef” is the branch or hash (commit reference) that should be used to check out the code. So far everything is the same.
 
@@ -39,18 +36,14 @@ Again, it’s not *necessary* to add runtime versions, if you don’t need them 
 
 When your Runtime versions all use the same code base (there’s just one repository with a single branch being used) then you can use Maven profiles to perform different kinds of builds. If you’d define a profile for each version your users can specify the one the want to build/run by specifying the relevant version on the command line, eg:
 
-<table>
-  <tr>
-    <td>mvn clean install -Ptheruntimeversion</td>
-  </tr>
-</table>
-
+```
+mvn clean install -Ptheruntimeversion
+```
 
 But things get a little more interesting when you make sure that the different profile ids match up with the version ids you defined in the catalog. *What the launcher does in that case is add a default activation to the relevant profile that matches the version the user selected in the wizard UI of the launcher*. For example if the user launched their project selecting the "product" runtime version the <profiles> section in their copy of the booster’s pom.xml file might look somewhat like this:
 
-<table>
-  <tr>
-    <td> <profiles>
+```
+<profiles>
     <profile>
         <id>community</id>
          …
@@ -63,10 +56,8 @@ But things get a little more interesting when you make sure that the different p
          …
     </profile>
      … 
- </profiles></td>
-  </tr>
-</table>
-
+ </profiles>
+```
 
 The launcher automatically added an "<activeByDefault>true</activeByDefault>"  tag to the profile’s <activation> section (creating that section if it doesn’t already exist).
 
@@ -75,9 +66,11 @@ The launcher automatically added an "<activeByDefault>true</activeByDefault>"  t
     <td></td>
     <td>NB: If for some reason you can’t or don’t want to use the version id to select the required Maven profile then you can use a special property, that can be added to a booster’s declaration in the Booster Catalog, called "buildProfile". Imagine for example a .yaml file for a productized Spring Boot circuit breaker booster:
 
+```
 githubRepo: snowdrop/product-spring-boot-circuit-breaker-booster
 gitRef: master
 buildProfile: whatever
+```
 
 It might have a version id of “product” so in that case the launcher would normally look for a profile with the same “product” id to activate. But using this option the launcher will now look for a profile with the id “whatever” instead.</td>
   </tr>
@@ -88,23 +81,17 @@ It might have a version id of “product” so in that case the launcher would n
 
 If on the other hand you want to maintain your Runtime versions in different branches of the same repository, or even in different repositories then you can do so as well by simply adjusting the information in each .yaml file in the catalog. For example the "crud / wildfly-swarm / community" version .yaml file might look like this:
 
-<table>
-  <tr>
-    <td>githubRepo: openshiftio/wfswarm-rest-http-crud
-gitRef: community-version</td>
-  </tr>
-</table>
-
+```
+githubRepo: openshiftio/wfswarm-rest-http-crud
+gitRef: community-version
+```
 
 While the "crud / wildfly-swarm / product" version .yaml file might look like this:
 
-<table>
-  <tr>
-    <td>githubRepo: openshiftio/wfswarm-rest-http-crud
-gitRef: product-version</td>
-  </tr>
-</table>
-
+```
+githubRepo: openshiftio/wfswarm-rest-http-crud
+gitRef: product-version
+```
 
 **_NB: don’t forget that all .yaml files must have unique names!_**
 
@@ -120,30 +107,29 @@ For the Missions and the Runtimes we have the "metadata.json" file to define the
 
 For Versions the mapping is defined in the Booster’s own .yaml file (the ".openshiftio/booster.yaml" file located in the Booster’s own repository). So, following the examples above, the “crud/wildfly-swarm/product/ wildfly-swarm-product-rest-http-crud-booster.yaml” file points to the “openshiftio/wfswarm-rest-http-crud” repo. And in that repo the “.openshiftio/booster.yaml” file might look like this:
 
-<table>
-  <tr>
-    <td>name: HTTP CRUD - Wildfly Swarm Product
+```
+name: HTTP CRUD - Wildfly Swarm Product
 description: My very own booster
 versions:
 - id: community
   name: Community Runtime
 - id: product
-  name: Productized Runtime</td>
-  </tr>
-</table>
-
+  name: Productized Runtime
+```
 
 With the "versions:" list in the above file the “Runtime Version” dropdown in the wizard now looks like:
 
-Community Runtime
-
-Productized Runtime
+```
+    Community Runtime
+    Productized Runtime
+```
 
 Instead of the following without it:
 
-community
-
-runtime
+```
+    community
+    runtime
+```
 
 <table>
   <tr>
