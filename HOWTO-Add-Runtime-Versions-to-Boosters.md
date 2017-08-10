@@ -1,5 +1,3 @@
-# HOWTO Add Runtime Versions to Boosters
-
 ## Introduction
 
 Up to now all Boosters were subdivided according to "Missions" and “Runtimes”. But recently we’ve acquired to option to have the user choose between different versions of a Runtime. An example might be to choose between a community version of WildFly and it’s productized version.
