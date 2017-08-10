@@ -6,13 +6,13 @@ Up to now all Boosters were subdivided according to "Missions" and “Runtimes�
 
 The changes in the UI of the wizard aren’t very big. If the Booster supports various Runtime versions an extra drop down field will appear letting the user choose between the available options. Like this:
 
-![image alt text](image_0.png)
+![Wizard Project Info Step](https://user-images.githubusercontent.com/778793/29168553-a8d13006-7dcf-11e7-89d2-4d83f595a72f.png)
 
 If the Booster doesn’t support Runtime versions everything will just work as before. (So if you don’t want Runtime versions for your Booster or you are not ready yet to make those changes then you don’t have to do anything)
 
 Currently all Boosters must be registered in a "Booster Catalog", which is a folder tree with .yaml files. The following is an example of what that looks like right now:
 
-![image alt text](image_1.png)
+![Booster Catalog Folder Structure Old](https://user-images.githubusercontent.com/778793/29168556-ab5bba9e-7dcf-11e7-8cd1-9c3c81f841fa.png)
 
 The first folder level are the "Missions", while the second folder level is the “Runtimes” and in those second level folders are the .yaml files that define where the actual Boosters can be found. An example .yaml file might look like this:
 
@@ -30,7 +30,8 @@ Where "githubRepo" is the name of the repository in Github where the Booster liv
 
 If you want to add runtime versions for a Booster then an additional folder level is needed to specify the version that are available for the given Mission / Runtime combination. An example might look like this:
 
-![image alt text](image_2.png)
+![Booster Catalog Folder Structure New](https://user-images.githubusercontent.com/778793/29168558-ad72e5be-7dcf-11e7-9804-c14885841681.png)
+
 
 Again, it’s not *necessary* to add runtime versions, if you don’t need them just do not add the third folder level. So in the above example the "crud / spring-boot" and “crud / vert.x” Boosters don’t have any runtime versions, but the “crud / wildfly-swarm” *does*. In this example it has two versions: “community” and “product”. The versions aren’t limited to these names nor are they limited to just two options, you can add any number of versions with any name you like.
 
