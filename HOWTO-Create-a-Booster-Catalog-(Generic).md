@@ -2,11 +2,11 @@
 
 A Booster Catalog is a repository that contains an index pointing to a set of known example applications, called Boosters, conforming to the minimal set of requirements necessary to be served by the [Fabric8 Launcher](https://github.com/fabric8-launcher).
 
-### Catalog structure
+### Catalog Structure
 
 The repository is simply a set of `booster.yaml` files describing each of the Booster applications. You can put those files in the root of the repository or in any directory structure you like.
 
-### Booster descriptor
+### Booster Descriptor
 
 For each Booster, create a YAML file named `booster.yaml` (although it can have any name you want, except `common.yaml`). In it should be the following information:
 
@@ -96,7 +96,7 @@ metadata:
 
 As you can see the `source/git/ref` value has been changed from `master` to `v17` while the `metadata/version/name` has changed too.
 
-### Common values
+### Common Values
 
 Often separate Boosters will share the same information. For example both the community and officially supported versions of a Booster will most likely have the same name and description. To avoid duplication you can put those items in a `common.yaml` file instead. When the Launcher encounters a `common.yaml` file in the catalog _all_ Boosters in the same folder and in all sub folders will be based on the information found in that file. The file can contain the exact same information as a `booster.yaml` file. Any information in the `booster.yaml` files will merge with or overwrite the information found in the `common.yaml` file. Application of `common.yaml` files is recursive, so `common.yaml` files in sub folders will overwrite values found in `common.yaml` files in parent folders.
 
