@@ -8,7 +8,7 @@ The repository is simply a set of `booster.yaml` files describing each of the Bo
 
 ### Booster Descriptor
 
-For each Booster, create a YAML file named `booster.yaml` (although it can have any name you want, except `common.yaml`). In it should be the following information:
+For each Booster, create a YAML file named `booster.yaml` (it can have other names, but it should at least end with booster.yaml). In it should be the following information:
 
 Name   | Description 
 ------ | -----------
