@@ -89,9 +89,9 @@ IMPORTANT: If a new mission or runtime is introduced, you MUST change the `metad
 
 ### Catalog Structure
 
-This repository is organized by `{runtime}/{version}/{mission}/booster.yaml`. Regardless if your booster supports runtime versions or not you'll have to specify at least a single `{version}` folder. If you don't know what to call it use `default`. In the example below we can see a "health-check" Mission with two Runtimes, one for "nodejs" and one for "spring-boot", where the NodeJS has no specific versions and the Spring Boot one has two: "community" and "redhat":
+This repository is organized by `{runtime}/{version}/{mission}/booster.yaml`. Regardless if your booster supports runtime versions or not you'll have to specify at least a single `{version}` folder. If you don't know what to call it use `default`. In the example below we can see a "wildfly-swarm" Runtime with two Versions, one for "community" and one for "redhat", where both have two Missions, "health-check" and "rest-http":
 
-![image](https://user-images.githubusercontent.com/778793/35563419-df981036-05b6-11e8-9ba0-61821b2086f5.png)
+![image](https://user-images.githubusercontent.com/778793/37278476-18a695ae-25e8-11e8-9505-c2ef3545580a.png)
 
 ### Booster Descriptor
 
