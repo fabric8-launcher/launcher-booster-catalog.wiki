@@ -1,3 +1,103 @@
+# Mar 9th, 2018 changes
+
+On March 9th 2018 a new catalog format was made active. The changes to the old format are as follows:
+
+ - The order of Mission and Runtime folders in the Booster Catalog has been swapped. The order has gone from `mission / runtime [ / version ]` to `runtime / version / mission`
+ - Version folders are not optional anymore. Even if you have just a single version you need to give it a name. Use `default` if you don't know what to name it.
+ - The `metadata.json` file has been converted to `metadata.yaml`
+ - Versions are now defined in the toplevel `metadata.yaml` file.
+ - The Missions, Runtimes and Versions defined in the `metadata.yaml` file can now have `metadata` sections
+
+The rationale for this is that we had the request from some people if it wouldn't be possible to switch the order of Missions and Runtimes around in the Booster Catalog because it seems like a more natural fit. (See https://github.com/fabric8-launcher/launcher-planning/issues/106)
+
+It means that a Runtime team:
+
+ 1. Manages everything below "their" Runtime folder in the Booster Catalog, and
+ 2. They are free to add other Missions that they feel are a good fit for their specific Runtime
+
+Also the old Booster Catalog layout perhaps gave a little too much flexibility that is very hard to translate into a nice usable UI. Because it theoretically made it possible for _each Booster_ to have a different list of Runtime versions.
+
+Given the fact that right now all Boosters for the same Runtime also have the same list of Versions and thinking that's probably the most common situation it was thought that perhaps it would be best to have that reflected in the Booster Catalog layout itself.
+
+Taking those point together it was decided to change the old Booster Catalog layout from (fictional example):
+
+```
+ - health-check
+   - vertx
+     - community
+     - redhat
+  - spring-boot
+    - community
+    - redhat-v10
+    - redhat-v11
+- http-rest
+   - vertx
+     - community
+     - redhat
+  - spring-boot
+    - community
+    - redhat-v10
+    - redhat-v11
+```
+
+To:
+
+```
+ - vertx
+   - community
+     - health-check
+     - http-rest
+  - redhat
+     - health-check
+     - http-rest
+ - spring-boot
+   - community
+     - health-check
+     - http-rest
+  - redhat-v10
+     - health-check
+     - http-rest
+  - redhat-v11
+     - health-check
+     - http-rest
+```
+
+At the same time  removing all the:
+
+```
+  - metadata
+    - version
+      - name: "Community Version"
+```
+
+entries from the `booster.yaml` files and move that information to the toplevel `metadata.yaml` file like this:
+
+```yaml
+missions:
+- id: configmap
+  name: Externalized Configuration
+- id: crud
+  name: CRUD
+- id: health-check
+  name: Health Check
+runtimes:
+- id: wildfly-swarm
+  name: WildFly Swarm
+  metadata:
+    pipelinePlatform: maven
+  versions:
+  - id: community
+    name: Community Version
+    metadata:
+      suggested: true
+  - id: redhat
+    name: Redhat Version
+```
+
+Meaning that there is a fixed list of Versions per Runtime defined in a single place.
+
+The example also shows a new feature where the Missions, Runtimes and Versions defined in the `metadata.yaml` file can have an optional `metadata` section that can be used for user-defined attributes and values. The runtime teams can put in them whatever they want and those values will be passed on as-id to the frontend UI where they can be used by the UI to be displayed or to affect the UI in some way.
+
 # Feb 1st, 2018 changes
 
 Before February 1st, 2018 the booster catalog consisted of a GitHub repository with a directory structure that defined missions, runtimes and possibly versions and in those directories were .yaml files that contained information about where a booster repository could be found.
