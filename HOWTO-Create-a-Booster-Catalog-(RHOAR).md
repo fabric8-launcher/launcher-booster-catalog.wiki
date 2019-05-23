@@ -101,4 +101,3 @@ Name   | Description
 ------ | -----------
 metadata/runsOn | (Optional) A single cluster type or a list of cluster types where this booster can run. A type can be prefixed with `!` to negate the option: the booster will _not_ run on clusters of that type. Special values `all` and `none` indicate the booster will run everywhere or nowhere respectively. Important: when using the `!` to negate you _must_ surround it and the cluster type name with double quotes.
 metadata/buildProfile | (Optional) The Maven profile that should be activated in the booster's `pom.xml` file
-worksWithLegacyOsio | (Optional) If set to `true` the booster will be available for the legacy OSIO application
